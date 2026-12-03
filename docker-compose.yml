@@ -14,7 +14,7 @@ x-credenciais-banco: &credenciais-banco
 
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment: *credenciais-banco
     volumes:
@@ -120,7 +120,7 @@ services:
   #   docker compose run --rm restauracao <arquivo>
   #   docker compose up -d --wait
   backup:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     profiles: [ferramentas]
     environment: &ambiente-das-ferramentas
       PGHOST: postgres
@@ -135,7 +135,7 @@ services:
     entrypoint: ["sh", "/scripts/backup.sh"]
 
   restauracao:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     profiles: [ferramentas]
     environment: *ambiente-das-ferramentas
     volumes: *volumes-das-ferramentas
